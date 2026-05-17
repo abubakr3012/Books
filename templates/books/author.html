@@ -1,0 +1,13 @@
+{% extends "books/base.html" %}
+
+{% block main %}
+<section class="list-panel">
+{% for i in authors %}
+    <article class="list-row">
+        <span>{{i.name}}</span>
+    </article>
+{% empty %}
+    <p class="empty-state">No authors found.</p>
+{% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberty Books</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a class="brand" href="{% url 'books' %}">Liberty Books</a>
+            <div class="nav-links">
+                <a href="{% url 'books' %}">Books</a>
+                <a href="{% url 'authors' %}">Authors</a>
+                <a href="{% url 'return_book' %}">Returns</a>
+                <a class="logout-link" href="{% url 'logout' %}">Logout</a>
+            </div>
+        </nav>
+        <section class="hero">
+            <p class="eyebrow">American public library</p>
+            <h1>Find your next great read.</h1>
+        </section>
+    </header>
+
+    <main class="page-shell">
+        {% block search %}
+        <form class="search-bar" action="" method="get">
+            <input type="text" name="q" value="{{ request.GET.q }}" placeholder="Search books, authors, or records">
+            <button type="submit">Search</button>
+        </form>
+        {% endblock %}
+
+        {% block main %}
+        {% endblock %}
+    </main>
+</body>
+</html>

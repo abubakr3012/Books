@@ -1,0 +1,33 @@
+{% extends "books/base.html" %}
+
+{% block main %}
+<section class="stats-grid">
+    <article>
+        <span>Total books</span>
+        <strong>{{ stats.book_cnt|default:0 }}</strong>
+    </article>
+    <article>
+        <span>Most copies</span>
+        <strong>{{ stats.most_book|default:0 }}</strong>
+    </article>
+    <article>
+        <span>Least copies</span>
+        <strong>{{ stats.least_book|default:0 }}</strong>
+    </article>
+</section>
+
+<section class="card-grid">
+{% for i in books %}
+    <article class="book-card">
+        <div>
+            <p class="card-kicker">{{ i.author }}</p>
+            <h2>{{ i.title }}</h2>
+            <p>{{ i.description }}</p>
+        </div>
+        <span class="badge">{{ i.total_copies }} copies</span>
+    </article>
+{% empty %}
+    <p class="empty-state">No books found.</p>
+{% endfor %}
+</section>
+{% endblock %}

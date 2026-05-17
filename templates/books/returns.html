@@ -1,0 +1,28 @@
+{% extends "books/base.html" %}
+
+{% block main %}
+<section class="stats-grid">
+    <article>
+        <span>Total records</span>
+        <strong>{{ stats.user_cnt|default:0 }}</strong>
+    </article>
+    <article>
+        <span>Latest checkout</span>
+        <strong>{{ stats.most_user|date:"M d" }}</strong>
+    </article>
+</section>
+
+<section class="list-panel">
+{% for i in returns %}
+    <article class="list-row split-row">
+        <div>
+            <strong>{{i.user}}</strong>
+            <span>{{i.book}}</span>
+        </div>
+        <span class="badge">{% if i.returned_at %}Returned{% else %}Checked out{% endif %}</span>
+    </article>
+{% empty %}
+    <p class="empty-state">No return records found.</p>
+{% endfor %}
+</section>
+{% endblock %}
